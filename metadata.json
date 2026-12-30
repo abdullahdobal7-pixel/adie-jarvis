@@ -1,0 +1,6 @@
+{
+  "name": "ULTRON",
+  "description": "Personal AI voice assistant for ADie featuring a reactive red circular core, Roman Urdu and English conversation, voice input and speech output, chat history, and persistent local memory.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

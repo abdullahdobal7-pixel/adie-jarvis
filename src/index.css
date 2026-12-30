@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-void: #070709;
+  --color-surface: #0f0f13;
+  --color-surface-elevated: #16161c;
+  --color-crimson: #ff2436;
+  --color-crimson-deep: #dc1428;
+  --color-ember: #7f0a17;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    background-color: #070709;
+    color: #f2f2f5;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle dark scrollbar for history and memory lists */
+.ultron-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ultron-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 36, 54, 0.25);
+  border-radius: 999px;
+}
+
+.ultron-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 36, 54, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes core-breathe {
+    0%, 100% {
+      opacity: 0.72;
+      transform: scale(0.985);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0.6;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-core-breathe {
+    animation: core-breathe 3.8s ease-in-out infinite;
+  }
+
+  .animate-sheet-up {
+    animation: sheet-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
