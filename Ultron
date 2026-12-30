@@ -1,0 +1,14 @@
+Fix this error in my ULTRON app:
+Value <!doctype of type java.lang.String cannot be converted to JSONObject
+
+Before parsing response with new JSONObject(response), add this check:
+
+String res = response.trim();
+if (!res.startsWith("{")) {
+    showError("Server se HTML aya, API URL galat hai: " + res);
+    return;
+}
+JSONObject json = new JSONObject(res);
+
+Also check my API URL is correct and returns JSON, not HTML.
+Then give me updated APK / updated code.
