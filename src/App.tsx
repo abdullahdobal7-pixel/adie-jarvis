@@ -259,7 +259,13 @@ export default function App() {
 
 const openApp = (pkg: string) => {
   setAssistantState('idle');
- window.location.href = `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg};end`;
+  const links: Record<string, string> = {
+    'com.whatsapp': 'whatsapp://send',
+    'com.google.android.youtube': 'vnd.youtube://',
+    'com.google.android.apps.youtube.music': 'https://music.youtube.com',
+    'com.google.android.apps.maps': 'geo:0,0?q=',
+  };
+  window.location.href = links[pkg] || `intent://#Intent;package=${pkg};end`;
 };
 if (lower.includes('call') || lower.includes('phone') || lower.includes('dial')) {
   const num = text.replace(/[^\d+]/g, '');
