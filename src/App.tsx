@@ -255,8 +255,8 @@ export default function App() {
       if (!text) {
         setAssistantState('idle');
         return;
-      }const lower = text.toLowerCase();
-const lower = text.toLowerCase();
+       }const lower = text.toLowerCase();
+
 const openApp = (pkg: string) => {
   setAssistantState('idle');
   window.location.href = `intent://#Intent;package=${pkg};end`;
@@ -274,7 +274,7 @@ if (/(open|kholo|khol|chalao|launch|play)/.test(lower)) {
   if (lower.includes('map')) { openApp('com.google.android.apps.maps'); return; }
   if (lower.includes('music') || lower.includes('gana')) { openApp('com.google.android.apps.youtube.music'); return; }
 }
-}
+
 
       cancelActiveChatRequest();
 
