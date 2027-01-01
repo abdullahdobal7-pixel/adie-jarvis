@@ -255,7 +255,12 @@ export default function App() {
       if (!text) {
         setAssistantState('idle');
         return;
-      }
+      }const lower = text.toLowerCase();
+if (lower.includes('whatsapp') && /(open|kholo|khol|chalao|launch)/.test(lower)) {
+  setAssistantState('idle');
+  window.location.href = 'intent://send#Intent;scheme=whatsapp;package=com.whatsapp;end';
+  return;
+}
 
       cancelActiveChatRequest();
 
