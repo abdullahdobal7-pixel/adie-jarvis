@@ -256,10 +256,24 @@ export default function App() {
         setAssistantState('idle');
         return;
       }const lower = text.toLowerCase();
-if (lower.includes('whatsapp') && /(open|kholo|khol|chalao|launch)/.test(lower)) {
+const lower = text.toLowerCase();
+const openApp = (pkg: string) => {
   setAssistantState('idle');
-  window.location.href = 'intent://send#Intent;scheme=whatsapp;package=com.whatsapp;end';
+  window.location.href = `intent://#Intent;package=${pkg};end`;
+};
+if (lower.includes('call') || lower.includes('phone') || lower.includes('dial')) {
+  const num = text.replace(/[^\d+]/g, '');
+  setAssistantState('idle');
+  window.location.href = `tel:${num}`;
   return;
+}
+if (/(open|kholo|khol|chalao|launch|play)/.test(lower)) {
+  if (lower.includes('whatsapp')) { openApp('com.whatsapp'); return; }
+  if (lower.includes('youtube music') || lower.includes('yt music')) { openApp('com.google.android.apps.youtube.music'); return; }
+  if (lower.includes('youtube')) { openApp('com.google.android.youtube'); return; }
+  if (lower.includes('map')) { openApp('com.google.android.apps.maps'); return; }
+  if (lower.includes('music') || lower.includes('gana')) { openApp('com.google.android.apps.youtube.music'); return; }
+}
 }
 
       cancelActiveChatRequest();
