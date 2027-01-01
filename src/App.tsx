@@ -259,7 +259,7 @@ export default function App() {
 
 const openApp = (pkg: string) => {
   setAssistantState('idle');
-  window.location.href = `intent://#Intent;package=${pkg};end`;
+ window.location.href = `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg};end`;
 };
 if (lower.includes('call') || lower.includes('phone') || lower.includes('dial')) {
   const num = text.replace(/[^\d+]/g, '');
